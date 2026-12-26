@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" class="no-webgl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us — Health1st NCMA</title>
+  <meta name="description" content="Get in touch with Health1st about NCMA, the Neuro-Cardio-Metabolic Assessment: partnerships, press, patient questions or anything else.">
+  <meta name="theme-color" content="#05070D">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/chat.css">
+</head>
+<body class="book-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Static glow background (no 3D scene on this page) -->
+  <div class="world-fallback" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav is-scrolled" id="nav">
+    <a href="index.html" class="brand" aria-label="Health1st home">
+      <img class="brand-logo" src="assets/logo.png" alt="Health1st" width="1133" height="330">
+    </a>
+    <a href="index.html" class="btn btn-ghost btn-sm">← Back to site</a>
+  </header>
+
+  <main id="main" class="section book">
+    <div class="container">
+      <div class="section-head center">
+        <p class="kicker">Contact us</p>
+        <h1 class="h2">Get in <em>touch.</em></h1>
+        <p class="body">Questions about partnerships, distribution, press, or anything else. Healthcare professionals who want to see NCMA can <a href="book.html">book a demo</a> instead.</p>
+      </div>
+
+      <!-- CONTACT-DETAILS -->
+
+      <form class="form glow-card" id="contact-form" novalidate>
+        <div class="form-body">
+          <div class="row">
+            <label class="field"><span>Full name <b class="req" aria-hidden="true">*</b></span><input name="name" autocomplete="name" maxlength="120" required></label>
+            <label class="field"><span>Email <b class="req" aria-hidden="true">*</b></span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+          </div>
+          <div class="row">
+            <label class="field"><span>Organisation <i>(optional)</i></span><input name="organisation" autocomplete="organization" maxlength="160"></label>
+            <label class="field"><span>What is it about? <b class="req" aria-hidden="true">*</b></span>
+              <select name="reason" required>
+                <option value="" disabled selected>Select…</option>
+                <option>Partnership or distribution</option>
+                <option>I'm a patient</option>
+                <option>Press or media</option>
+                <option>Something else</option>
+              </select>
+            </label>
+          </div>
+          <label class="field"><span>Your message <b class="req" aria-hidden="true">*</b></span><textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+          <p class="note patient-hint" hidden>NCMA assessments are carried out by healthcare professionals, so we can't give personal medical advice. We're happy to answer general questions, and you can ask your doctor or clinic about NCMA.</p>
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="elapsed">
+          <button class="btn btn-primary btn-block" type="submit">Send message <span class="arrow">→</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="form-done" hidden>
+          <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+          <h3>Message sent.</h3>
+          <p>Thanks for getting in touch. We'll reply by email.</p>
+          <a href="index.html" class="btn btn-ghost btn-sm">← Back to site</a>
+        </div>
+      </form>
+
+      <p class="fine book-fine">We use these details only to reply to your message.</p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

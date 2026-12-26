@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Health1st — Neuro-Cardio-Metabolic Assessment (NCMA)</title>
+  <meta name="description" content="NCMA, the Neuro-Cardio-Metabolic Assessment from Health1st, helps healthcare professionals assess and manage brain, heart and metabolic risk together during routine consultations. Book a demo.">
+  <meta name="theme-color" content="#05070D">
+  <meta property="og:title" content="NCMA by Health1st — Neuro-Cardio-Metabolic Assessment">
+  <meta property="og:description" content="One assessment for brain, heart and metabolic risk, during a routine appointment. Book a demo.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/chat.css">
+
+  <script>
+    // Hide reveal targets only when JS runs; fail open after 3s if scripts don't load.
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!document.documentElement.classList.contains('reveal-ready')) document.documentElement.classList.remove('js');
+    }, 3000);
+  </script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Background world -->
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="world-fallback" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Custom cursor -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="brand" aria-label="Health1st home">
+      <img class="brand-logo" src="assets/logo.png" alt="Health1st" width="1133" height="330">
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#how">How it works</a>
+      <a href="#platform">Platform</a>
+      <a href="#settings">Who it's for</a>
+      <a href="#organisations">Organisations</a>
+      <a href="#evidence">Evidence</a>
+    </nav>
+    <a href="book.html" class="btn btn-primary btn-sm" data-cursor="cta" data-magnetic>Book a demo</a>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. HERO -->
+    <section class="hero" id="top" data-scene="0" data-side="right">
+      <div class="hero-inner container">
+        <p class="eyebrow" data-reveal><span class="pulse-dot"></span>For clinicians &amp; health organisations · NCMA</p>
+        <h1 class="display" data-split>Brain, heart, metabolism. <em>One assessment.</em></h1>
+        <p class="lead" data-reveal style="--d:.35s">For clinics, labs and health systems. NCMA, the Neuro-Cardio-Metabolic Assessment from Health1st, gives clinicians one view of each patient's neurological, cardiovascular and metabolic risk, and a plan to manage it, during a routine appointment.</p>
+        <div class="hero-cta" data-reveal style="--d:.5s">
+          <a href="book.html" class="btn btn-primary" data-cursor="cta" data-magnetic>Book a demo <span class="arrow">→</span></a>
+          <a href="#how" class="btn btn-ghost" data-magnetic>See how it works</a>
+        </div>
+        <p class="patient-note" data-reveal style="--d:.6s">Are you a patient? NCMA is used by healthcare professionals. <a href="#platform" data-tab="t-pat">Ask your doctor about it</a>.</p>
+        <ul class="chips" data-reveal-group>
+          <li>Neuro: stroke &amp; dementia</li><li>Cardio: heart disease</li><li>Metabolic: type 2 diabetes &amp; kidney disease</li>
+        </ul>
+      </div>
+      <svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ecg-base" pathLength="1000"/>
+        <path class="ecg-glow" pathLength="1000"/>
+      </svg>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section class="section about" id="about" data-scene="1" data-side="left" data-dim="0.5">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker" data-reveal>01 — About us</p>
+          <h2 class="h2" data-split>Health1st: bringing proven digital health to the world.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy" data-reveal>
+            <p class="body">Health1st is a healthcare company that specialises in digital health platforms. We partner with established health technology developers to make their solutions available to clinics, hospitals, diagnostic labs, employers and public health programmes around the world.</p>
+            <p class="body">We choose platforms backed by strong clinical research and real-world use, so every organisation we work with gets the same tools trusted by leading health systems.</p>
+          </div>
+          <aside class="about-card glow-card" data-reveal style="--d:.15s">
+            <span class="tag">Our flagship platform</span>
+            <h3>NCMA</h3>
+            <p>NCMA, the Neuro-Cardio-Metabolic Assessment, is a clinical decision-support web application developed by <strong>LADR</strong> in New Zealand. It's backed by research from the National Institute for Stroke and Applied Neurosciences (NISAN) at Auckland University of Technology (AUT), led by Professor Valery Feigin. Their work covers more than two decades of stroke and chronic disease prevention research, with collaborators in over 27 countries. We (Health1st) are an exclusive reseller partner.</p>
+            <a href="#how" class="about-link">See how NCMA works <span class="arrow">→</span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEM -->
+    <section class="section problem" id="problem" data-scene="1" data-side="left">
+      <div class="container split split-right">
+        <div class="split-copy">
+          <p class="kicker" data-reveal>02 — The problem</p>
+          <h2 class="h2" data-split>Most strokes and heart attacks start as risks nobody measured.</h2>
+          <p class="body" data-reveal>Brain, heart and metabolic disease share the same modifiable drivers: blood pressure, activity, diet, smoking, sleep, stress. Yet they are usually assessed separately, and in a busy clinic the full neuro-cardio-metabolic picture rarely makes it into the conversation.</p>
+          <div class="stats" data-reveal-group>
+            <div class="stat"><b><span data-count="74">0</span>%</b><span>of deaths worldwide are from non-communicable diseases<sup>1</sup></span></div>
+            <div class="stat"><b>1 in <span data-count="4">0</span></b><span>adults will have a stroke in their lifetime<sup>2</sup></span></div>
+            <div class="stat"><b>~<span data-count="90">0</span>%</b><span>of stroke risk is linked to modifiable factors<sup>3</sup></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS -->
+    <section class="section how" id="how" data-scene="2" data-side="center" data-dim="0.45">
+      <div class="container how-grid">
+        <div class="how-sticky">
+          <p class="kicker" data-reveal>03 — How it works</p>
+          <h2 class="h2" data-split>Four steps. One consultation.</h2>
+          <p class="body" data-reveal>NCMA is a guided workflow that fits the time the doctor or health professional already has with the patient, and turns a neuro-cardio-metabolic risk profile into a plan they'll follow.</p>
+          <div class="how-progress" aria-hidden="true">
+            <span class="how-num">01</span>
+            <div class="how-rail"><i></i></div>
+          </div>
+        </div>
+        <ol class="steps">
+          <li class="step" data-step="0">
+            <span class="step-n">01</span>
+            <h3>Assess</h3>
+            <p>Capture clinical, lifestyle and behavioural data through a structured, guided profile, then generate validated risk estimates across neurological, cardiovascular and metabolic conditions.</p>
+          </li>
+          <li class="step" data-step="1">
+            <span class="step-n">02</span>
+            <h3>Explain</h3>
+            <p>Turn complex risk patterns into clear priorities. Patients see what's driving their risk and which changes matter most, in plain language.</p>
+          </li>
+          <li class="step" data-step="2">
+            <span class="step-n">03</span>
+            <h3>Plan</h3>
+            <p>Auto-generate guideline-based recommendations, covering lifestyle and medication, with S.M.A.R.T. goals (Specific, Measurable, Achievable, Relevant, Time-bound) agreed between doctor and patient together in the same room.</p>
+          </li>
+          <li class="step" data-step="3">
+            <span class="step-n">04</span>
+            <h3>Track</h3>
+            <p>Follow progress over time, see which interventions are working, and collate results into programme-level reporting.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. PLATFORM -->
+    <section class="section platform" id="platform" data-scene="2" data-side="center" data-dim="0.3">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker" data-reveal>04 — Platform</p>
+          <h2 class="h2" data-split>Built for everyone in the prevention loop.</h2>
+        </div>
+        <div class="platform-grid">
+          <div class="tabs-wrap" data-reveal>
+            <div class="tabs" role="tablist" aria-label="Audience">
+              <button role="tab" id="t-clin" aria-controls="p-clin" aria-selected="true">Clinicians</button>
+              <button role="tab" id="t-pat" aria-controls="p-pat" aria-selected="false" tabindex="-1">Patients</button>
+              <button role="tab" id="t-man" aria-controls="p-man" aria-selected="false" tabindex="-1">Health managers</button>
+              <button role="tab" id="t-res" aria-controls="p-res" aria-selected="false" tabindex="-1">Research &amp; industry</button>
+              <span class="tab-ink" aria-hidden="true"></span>
+            </div>
+            <div class="panel" role="tabpanel" id="p-clin" aria-labelledby="t-clin">
+              <ul class="feat">
+                <li><b>Neuro, cardio and metabolic in one workflow.</b> A full NCMA without extra paperwork.</li>
+                <li><b>Validated estimates.</b> Scientifically validated risk scores, not guesswork.</li>
+                <li><b>Recommendations written for you.</b> Guideline-based advice, auto-generated and phrased for patients.</li>
+                <li><b>Goals that stick.</b> Built-in S.M.A.R.T. goal setting: goals that are specific, measurable, achievable, relevant and time-bound.</li>
+                <li><b>See what works.</b> Measure the effect of each intervention over time.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="p-pat" aria-labelledby="t-pat" hidden>
+              <ul class="feat">
+                <li><b>A clear risk picture.</b> Brain, heart and metabolic risk, and the factors behind it.</li>
+                <li><b>Tailored actions.</b> Evidence-based recommendations fitted to a patient's life.</li>
+                <li><b>Achievable goals.</b> Small, specific steps instead of vague advice.</li>
+                <li><b>Visible progress.</b> Charts that show risk coming down as habits change.</li>
+              </ul>
+              <p class="note">Patients use NCMA with their clinician, not on their own. If you'd like an assessment, ask your doctor or clinic about it.</p>
+            </div>
+            <div class="panel" role="tabpanel" id="p-man" aria-labelledby="t-man" hidden>
+              <ul class="feat">
+                <li><b>Live population risk.</b> Real-time risk profiling across your patient population.</li>
+                <li><b>Regular reporting.</b> Prevalence and impact reports on a regular basis.</li>
+                <li><b>Forecasting.</b> Predict incidence and future demand on services.</li>
+                <li><b>Programme return on investment (ROI).</b> Track how effective prevention activity really is.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="p-res" aria-labelledby="t-res" hidden>
+              <ul class="feat">
+                <li><b>Standardised data.</b> Harmonised datasets collected across 27+ countries.</li>
+                <li><b>Cross-sectional &amp; longitudinal.</b> Risk-factor data over time, not just snapshots.</li>
+                <li><b>Integrates.</b> Designed to connect with electronic health record (EHR) systems.</li>
+              </ul>
+            </div>
+          </div>
+
+          <figure class="dial-card glow-card" data-reveal style="--d:.15s" aria-label="Illustrative example of what a patient sees: their risk falling as goals are met">
+            <div class="dial-top">
+              <span class="tag">What your patient sees</span>
+              <span class="muted small">Example patient</span>
+            </div>
+            <div class="dial">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle class="dial-track" cx="100" cy="100" r="84"/>
+                <circle class="dial-arc" cx="100" cy="100" r="84"/>
+              </svg>
+              <div class="dial-read">
+                <b class="dial-val">18.0%</b>
+                <span>10-year stroke risk</span>
+              </div>
+            </div>
+            <ul class="goals">
+              <li>Blood pressure under 130/80</li>
+              <li>Walk 30 min, 5 days a week</li>
+              <li>Quit smoking</li>
+              <li>Cut salt intake</li>
+            </ul>
+            <figcaption class="muted small">Example of the patient view a clinician shares in the consult. Not real patient data.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SETTINGS -->
+    <section class="section settings" id="settings" data-scene="2" data-side="center" data-dim="0.38">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker" data-reveal>05 — Who it's for</p>
+          <h2 class="h2" data-split>Wherever prevention can happen.</h2>
+        </div>
+        <div class="cards" data-reveal-group>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M12 8v4M10 10h4"/></svg>
+            <h3>Clinics &amp; hospitals</h3>
+            <p>Risk assessment and goal setting during routine consultations and follow-ups.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3M8 3h8M7 15h10"/></svg>
+            <h3>Diagnostic labs</h3>
+            <p>Prevention packages that link test results to personalised risk reports.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7h14v14M9 11h2M13 11h2M9 15h2M13 15h2M9 3h6v4H9z"/></svg>
+            <h3>Workplace health</h3>
+            <p>Workforce screening with privacy-aware, aggregate insight for employers.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <h3>Public health programmes</h3>
+            <p>Population-level risk profiling, forecasting and programme evaluation.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a6 6 0 0 1 12 0M14 20a4.5 4.5 0 0 1 8 0"/></svg>
+            <h3>Schools &amp; community</h3>
+            <p>Outreach screening that reaches people before they become patients.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16l3-4 3 2 5-7"/></svg>
+            <h3>Research</h3>
+            <p>Standardised, multi-country datasets for epidemiology and implementation studies.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FOR ORGANISATIONS -->
+    <section class="section organisations" id="organisations" data-scene="2" data-side="center" data-dim="0.38">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker" data-reveal>06 — For organisations</p>
+          <h2 class="h2" data-split>Ready for your clinic, lab or health system.</h2>
+          <p class="body" data-reveal>What decision-makers ask us first, and what we will touch on in more depth in the demo.</p>
+        </div>
+        <div class="cards cards-4" data-reveal-group>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/><path d="M10 7.5h4a3 3 0 0 1 3 3V13M14 16.5h-4a3 3 0 0 1-3-3V11"/></svg>
+            <h3>Fits your systems</h3>
+            <p>Designed to connect with electronic health record (EHR) systems. We'll review your current systems and the integration options with you.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V9M16 16v-6M20 16V7"/></svg>
+            <h3>Reporting &amp; return on investment</h3>
+            <p>Population risk profiling, scheduled prevalence and impact reports, forecasting of future demand, and tracking of how well your prevention programme is working.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            <h3>Data &amp; privacy</h3>
+            <p>Patient data needs care. We'll go through data hosting, privacy and security arrangements for your region and setting in the demo.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c2-6 6-10 14-14-1 8-5 12-11 14z"/><path d="M5 19l5-5M9 6H5v4M18 15v4h-4"/></svg>
+            <h3>Rollout</h3>
+            <p>Runs inside the consultations the health professional already holds, with no extra appointments. It starts with a 30-minute demo, then we plan deployment around the health professional's sites and teams.</p>
+          </article>
+        </div>
+        <p class="note org-note" data-reveal>NCMA is clinical decision support: it estimates risk and suggests guideline-based prevention. The clinician always makes the final call.</p>
+      </div>
+    </section>
+
+    <!-- 7. EVIDENCE -->
+    <section class="section evidence" id="evidence" data-scene="3" data-side="right">
+      <div class="container split split-left">
+        <div class="split-copy">
+          <p class="kicker" data-reveal>07 — Evidence</p>
+          <h2 class="h2" data-split>Science first. Then software.</h2>
+          <p class="body" data-reveal>NCMA is built on a long-running, peer-reviewed research programme in stroke, cardiovascular and metabolic disease prevention, and the work behind it has received several international awards for health innovation.</p>
+          <div class="stats" data-reveal-group>
+            <div class="stat"><b><span data-count="27">0</span>+</b><span>countries contributing standardised data</span></div>
+            <div class="stat"><b><span data-count="500">0</span>+</b><span>peer-reviewed publications behind the research</span></div>
+            <div class="stat"><b><span data-count="3">0</span></b><span>domains assessed together: neuro, cardio and metabolic</span></div>
+          </div>
+          <p class="note" data-reveal>NCMA is a clinical decision-support tool. It complements, and never replaces, professional clinical judgement.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. VOICES -->
+    <section class="section voices" aria-label="Feedback" data-scene="3" data-side="center" data-dim="0.18">
+      <div class="container section-head center">
+        <p class="kicker" data-reveal>08 — In their words</p>
+        <h2 class="h2" data-split>Fits the consult. Doesn't fight it.</h2>
+      </div>
+      <div class="marquee" data-reveal>
+        <div class="marquee-track">
+          <blockquote><p>“It doesn't take additional time and does what I always wanted to do.”</p><cite>Clinician</cite></blockquote>
+          <blockquote><p>“It's an easy way of getting all the information in one go to the patient.”</p><cite>Clinician</cite></blockquote>
+          <blockquote><p>“It quantifies exactly what to do to reduce risk levels.”</p><cite>Patient, assessed by their clinician</cite></blockquote>
+          <blockquote><p>“I thought it was brilliant.”</p><cite>Patient, assessed by their clinician</cite></blockquote>
+        </div>
+      </div>
+      <div class="marquee marquee-rev" aria-hidden="true">
+        <div class="marquee-track words">
+          <span>Neuro-Cardio-Metabolic</span><span>NCMA</span><span>Risk assessment</span><span>S.M.A.R.T. goals</span><span>Guideline-based</span><span>Population insight</span><span>EHR-ready</span><span>Follow-up tracking</span><span>Forecasting</span><span>Patient-friendly</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. DEMO -->
+    <section class="section demo" id="demo" data-scene="3" data-side="center" data-dim="0.14">
+      <div class="container">
+        <div class="section-head center">
+          <p class="kicker" data-reveal>09 — Book a demo</p>
+          <h2 class="h2 big" data-split>See it in a real <em>consult.</em></h2>
+          <p class="body" data-reveal>A 30-minute NCMA walkthrough with our team, tailored to your setting: clinic, lab, workplace or health system.</p>
+        </div>
+
+        <div class="demo-cta" data-reveal>
+          <a href="book.html" class="btn btn-primary" data-cursor="cta" data-magnetic>Book a demo <span class="arrow">→</span></a>
+          <p class="muted small">30 min · Video call · Pricing discussed on the call · Pick a day that suits you</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="section faq" id="faq" data-scene="3" data-side="center" data-dim="0.1">
+      <div class="container narrow">
+        <div class="section-head">
+          <p class="kicker" data-reveal>10 — FAQ</p>
+          <h2 class="h2" data-split>Questions, answered.</h2>
+        </div>
+        <div class="faq-list" data-reveal-group>
+          <details>
+            <summary>What is NCMA?</summary>
+            <p>NCMA stands for Neuro-Cardio-Metabolic Assessment. It's a clinical tool for assessing and managing a patient's neurological, cardiovascular and metabolic risk together, in a single guided workflow during a routine consultation. NCMA is developed by LADR in New Zealand and backed by research from NISAN at Auckland University of Technology. Health1st is an exclusive reseller partner. The assessments themselves are carried out by each organisation's own healthcare professionals.</p>
+          </details>
+          <details>
+            <summary>Who is NCMA for?</summary>
+            <p>Healthcare professionals who see patients for routine care, such as GPs, physicians, nurses and allied health professionals. It's also for the organisations around them: clinics, diagnostic labs, employers, public health programmes and researchers.</p>
+          </details>
+          <details>
+            <summary>Will it slow down my consultations?</summary>
+            <p>It's designed to fit the time a doctor or health professional already has. The guided workflow replaces manual risk calculation and advice-writing, and generates patient-ready recommendations for the health professional.</p>
+          </details>
+          <details>
+            <summary>Which conditions does it cover?</summary>
+            <p>Three linked domains that share the same modifiable risk factors. Neuro: stroke and dementia. Cardio: heart and cardiovascular disease. Metabolic: type 2 diabetes and chronic kidney disease.</p>
+          </details>
+          <details>
+            <summary>Is it a diagnostic tool?</summary>
+            <p>No. NCMA is clinical decision support. It estimates risk and suggests guideline-based prevention, and the clinician always makes the final call.</p>
+          </details>
+          <details>
+            <summary>Can it connect to our EHR?</summary>
+            <p>The platform is designed for EHR integration. We'll go through your systems and the options during the demo.</p>
+          </details>
+          <details>
+            <summary>How much does NCMA cost?</summary>
+            <p>Pricing depends on your setting and scale, such as the number of sites, clinicians and patients. We'll go through costs with you during the demo, and follow up with a tailored quote.</p>
+          </details>
+          <details>
+            <summary>What happens on the demo call?</summary>
+            <p>A 30-minute walkthrough of a live assessment, the patient view and reporting, tailored to your setting, plus time for your questions about deployment and pricing. Demos are for healthcare professionals and organisations. If you're a patient, please ask your doctor about NCMA.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-scene="3" data-side="center" data-dim="0.1">
+    <div class="container">
+      <div class="footer-cta">
+        <h2 class="h2" data-split>Make prevention routine.</h2>
+        <a href="book.html" class="btn btn-primary" data-cursor="cta" data-magnetic>Book a demo <span class="arrow">→</span></a>
+      </div>
+      <div class="footer-row">
+        <a href="#top" class="brand"><img class="brand-logo" src="assets/logo.png" alt="Health1st" width="1133" height="330"></a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#about">About</a><a href="#how">How it works</a><a href="#platform">Platform</a><a href="#evidence">Evidence</a><a href="#faq">FAQ</a><a href="contact.html">Contact</a>
+        </nav>
+        <a href="https://www.linkedin.com/company/my-health1st/" class="btn btn-ghost btn-sm linkedin-btn" target="_blank" rel="noopener" aria-label="Health1st on LinkedIn (opens in a new tab)">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          Follow us on LinkedIn
+        </a>
+      </div>
+      <p class="fine">
+        Health1st offers digital health platforms worldwide. NCMA is developed by LADR.
+      </p>
+      <p class="fine">
+        NCMA (Neuro-Cardio-Metabolic Assessment), offered by Health1st, is a clinical decision-support tool intended for use by healthcare professionals. It does not diagnose disease and does not replace professional judgement. Risk figures shown on this site are illustrative.
+      </p>
+      <p class="fine sources">
+        Sources: <sup>1</sup> WHO, Noncommunicable diseases fact sheet. <sup>2</sup> World Stroke Organization, Global Stroke Fact Sheet. <sup>3</sup> O'Donnell et al., INTERSTROKE, <i>The Lancet</i> 2016.
+      </p>
+      <p class="fine">© <span id="year">2026</span> Health1st. All rights reserved.</p>
+    </div>
+    <div class="wordmark" aria-hidden="true">Health1st</div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

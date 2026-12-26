@@ -1,0 +1,22 @@
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://thehealth1st.com [L,R=301]
+
+# Web server (Apache/LiteSpeed, e.g. Namecheap) settings for the Health1st site.
+
+Options -Indexes
+DirectoryIndex index.html index.php
+RewriteEngine On
+
+# Private files: never served to visitors.
+RewriteRule ^(data|chat|node_modules|api/lib)(/|$) - [F,L]
+RewriteRule ^api/(config|common|config\.example|schedule|whatsapp|reminders)\.php$ - [F,L]
+RewriteRule ^(server\.mjs|package(-lock)?\.json|README\.md)$ - [F,L]
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+# Short addresses.
+RewriteRule ^book/?$ book.html [L]
+RewriteRule ^contact/?$ contact.html [L]
+RewriteRule ^bookings/?$ api/bookings.php [L]
+RewriteRule ^leads/?$ leads.html [L]

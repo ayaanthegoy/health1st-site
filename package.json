@@ -1,0 +1,16 @@
+{
+  "name": "health1st-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Health1st clinical site with an AI chat assistant, served locally.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.133.0"
+  }
+}

@@ -1,0 +1,76 @@
+/* ==========================================================
+   Lead finder page (/leads). Uses the tokens in style.css.
+   ========================================================== */
+.leads { max-width: 1080px; padding-top: clamp(28px, 6vw, 64px); padding-bottom: 80px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.leads-head { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 28px; }
+.leads-back { color: var(--muted); font-size: .88rem; }
+.leads-back:hover { color: var(--text); }
+.leads-head h1 { font: 600 clamp(2rem, 5vw, 3rem)/1.05 var(--font-display); letter-spacing: -.02em; }
+.leads-lede { color: var(--muted); max-width: 62ch; }
+
+.leads-card {
+  display: flex; flex-direction: column; gap: 22px;
+  padding: clamp(18px, 3vw, 32px); border-radius: var(--radius);
+  border: 1px solid var(--line); background: var(--surface);
+}
+
+.leads-group { border: 0; min-width: 0; }
+.leads-group legend { font-size: .82rem; color: var(--muted); margin-bottom: 10px; }
+.leads-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.leads-chips label { position: relative; cursor: pointer; }
+.leads-chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.leads-chips span {
+  display: inline-block; padding: 9px 15px; border-radius: 999px; font-size: .88rem; color: #B9C2D2;
+  border: 1px solid var(--line-strong); background: rgba(5,7,13,.6);
+  transition: border-color .2s, background-color .2s, color .2s;
+}
+.leads-chips label:hover span { border-color: var(--cyan); }
+.leads-chips input:checked + span { background: rgba(79,243,210,.14); border-color: var(--cyan); color: var(--text); }
+.leads-chips input:focus-visible + span { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+.leads-row { display: flex; flex-wrap: wrap; gap: 22px 40px; align-items: flex-end; }
+.leads-limit { width: 160px; }
+
+.leads-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.leads-status { color: var(--muted); font-size: .9rem; flex: 1 1 260px; }
+.leads-status.error { color: var(--coral); }
+.leads-status.busy::before {
+  content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 10px; vertical-align: -1px;
+  border: 2px solid var(--line-strong); border-top-color: var(--cyan); border-radius: 50%;
+  animation: leads-spin .9s linear infinite;
+}
+@keyframes leads-spin { to { transform: rotate(360deg); } }
+
+.leads-results { margin-top: 36px; }
+.leads-results-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 20px; margin-bottom: 16px; }
+.leads-results-bar h2 { font: 600 1.35rem/1.2 var(--font-display); margin-right: auto; }
+.leads-filter { flex: 0 1 280px; }
+.leads-filter input { padding: 10px 12px; }
+
+.leads-table-wrap { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.leads-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.leads-table th { text-align: left; font-weight: 500; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.leads-table td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.leads-table tr:last-child td { border-bottom: 0; }
+.leads-table td.name { font-weight: 600; }
+.leads-table td.headline { color: #C7CFDC; }
+.leads-table td.loc { color: var(--muted); white-space: nowrap; }
+.leads-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.leads-tags span { font-size: .75rem; padding: 3px 8px; border-radius: 999px; background: rgba(124,108,255,.16); color: #C9C2FF; }
+.leads-open { color: var(--cyan); white-space: nowrap; font-weight: 500; }
+.leads-open:hover { text-decoration: underline; }
+.leads-empty { color: var(--muted); padding: 18px 4px; }
+
+/* Phone: each row becomes a card. */
+@media (max-width: 720px) {
+  .leads-table thead { display: none; }
+  .leads-table, .leads-table tbody, .leads-table tr, .leads-table td { display: block; width: 100%; }
+  .leads-table tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .leads-table td { padding: 2px 0; border: 0; }
+  .leads-table td.loc { white-space: normal; }
+  .leads-table td.open { padding-top: 8px; }
+  .leads-filter { flex: 1 1 100%; }
+  .leads-limit { width: 100%; }
+}

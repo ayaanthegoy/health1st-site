@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" class="no-webgl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a demo — Health1st NCMA</title>
+  <meta name="description" content="Book a 30-minute walkthrough of NCMA, the Neuro-Cardio-Metabolic Assessment from Health1st, tailored to your clinic, lab, workplace or health system.">
+  <meta name="theme-color" content="#05070D">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/chat.css">
+</head>
+<body class="book-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Static glow background (no 3D scene on this page) -->
+  <div class="world-fallback" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav is-scrolled" id="nav">
+    <a href="index.html" class="brand" aria-label="Health1st home">
+      <img class="brand-logo" src="assets/logo.png" alt="Health1st" width="1133" height="330">
+    </a>
+    <a href="index.html" class="btn btn-ghost btn-sm">← Back to site</a>
+  </header>
+
+  <main id="main" class="section book">
+    <div class="container">
+      <div class="section-head center">
+        <p class="kicker">Book a demo</p>
+        <h1 class="h2">See NCMA in a real <em>consult.</em></h1>
+        <p class="body">A 30-minute walkthrough with our team, tailored to your setting: clinic, lab, workplace or health system. Pick a day and time that suit you, and we'll confirm by email.</p>
+      </div>
+
+      <form class="form glow-card" id="demo-form" novalidate>
+        <div class="form-body">
+          <div class="row">
+            <label class="field"><span>Full name <b class="req" aria-hidden="true">*</b></span><input name="name" autocomplete="name" maxlength="120" required></label>
+            <label class="field"><span>Email <b class="req" aria-hidden="true">*</b></span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+          </div>
+          <div class="row">
+            <label class="field"><span>Organisation <i>(optional)</i></span><input name="organisation" autocomplete="organization" maxlength="160"></label>
+            <label class="field"><span>Country <b class="req" aria-hidden="true">*</b></span><input name="country" autocomplete="country-name" maxlength="80" required></label>
+          </div>
+          <label class="field"><span>Your role <b class="req" aria-hidden="true">*</b></span>
+            <select name="role" required>
+              <option value="" disabled selected>Select…</option>
+              <option>General practitioner</option>
+              <option>Specialist / physician</option>
+              <option>Nurse / allied health</option>
+              <option>Practice or clinic manager</option>
+              <option>Health system leader</option>
+              <option>Diagnostic laboratory</option>
+              <option>Employer / workplace health</option>
+              <option>Researcher</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <div class="row">
+            <label class="field"><span>Preferred date <b class="req" aria-hidden="true">*</b></span><input name="date" type="date" required></label>
+            <label class="field"><span>Preferred time <i>(your timezone)</i> <b class="req" aria-hidden="true">*</b></span><input name="time" type="time" step="900" required></label>
+          </div>
+          <div class="field tz">
+            <label for="tz-search">Your timezone <b class="req" aria-hidden="true">*</b></label>
+            <input id="tz-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tz-list"
+                   autocomplete="off" spellcheck="false" placeholder="Type a city or country, e.g. London" required>
+            <ul id="tz-list" class="tz-list" role="listbox" aria-label="Timezones" hidden></ul>
+            <input type="hidden" name="timezone">
+          </div>
+          <label class="field"><span>What would you like to see? <i>(optional)</i></span><textarea name="message" rows="3" maxlength="2000"></textarea></label>
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="elapsed">
+          <button class="btn btn-primary btn-block" type="submit">Request demo <span class="arrow">→</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="form-done" hidden>
+          <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+          <h3>Request received.</h3>
+          <p>Thanks. We'll email you shortly to confirm a time for your demo.</p>
+          <a href="index.html" class="btn btn-ghost btn-sm">← Back to site</a>
+        </div>
+      </form>
+
+      <p class="fine book-fine">We use these details only to arrange your demo.</p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lead Finder — Health1st</title>
+  <meta name="theme-color" content="#05070D">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/leads.css">
+</head>
+<body class="leads-page">
+  <main class="container leads">
+    <header class="leads-head">
+      <a href="/" class="leads-back">← Health1st site</a>
+      <span class="eyebrow"><span class="pulse-dot"></span>Demo</span>
+      <h1>LinkedIn lead finder</h1>
+      <p class="leads-lede">Finds public LinkedIn profiles in Pakistan and the UAE that match the roles or keywords you choose. Results come from public search listings: name, headline, location and profile link.</p>
+    </header>
+
+    <form id="leads-form" class="leads-card" novalidate>
+      <fieldset class="leads-group">
+        <legend>Who are you looking for?</legend>
+        <div class="leads-chips" id="leads-roles">
+          <label><input type="checkbox" value="Medical professionals" checked><span>Medical</span></label>
+          <label><input type="checkbox" value="Clinicians" checked><span>Clinicians</span></label>
+          <label><input type="checkbox" value="Doctors / physicians"><span>Doctors</span></label>
+          <label><input type="checkbox" value="Nurses"><span>Nurses</span></label>
+          <label><input type="checkbox" value="Cardiologists"><span>Cardiologists</span></label>
+          <label><input type="checkbox" value="Neurologists"><span>Neurologists</span></label>
+          <label><input type="checkbox" value="Endocrinologists"><span>Endocrinologists</span></label>
+          <label><input type="checkbox" value="Hospital administrators"><span>Hospital admins</span></label>
+        </div>
+      </fieldset>
+
+      <label class="field">Your own keywords <i>(optional, e.g. "diabetes clinic", "hospital procurement", "preventive cardiology")</i>
+        <input id="leads-keywords" type="text" maxlength="200" placeholder="Type keywords to match">
+      </label>
+
+      <div class="leads-row">
+        <fieldset class="leads-group">
+          <legend>Country</legend>
+          <div class="leads-chips" id="leads-countries">
+            <label><input type="checkbox" value="Pakistan" checked><span>Pakistan</span></label>
+            <label><input type="checkbox" value="United Arab Emirates" checked><span>UAE</span></label>
+          </div>
+        </fieldset>
+        <label class="field leads-limit">Max profiles <i>(1–50)</i>
+          <input id="leads-limit" type="number" min="1" max="50" step="1" value="25" inputmode="numeric">
+        </label>
+      </div>
+
+      <div class="leads-actions">
+        <button type="submit" class="btn btn-primary" id="leads-submit">Find profiles <span class="arrow">→</span></button>
+        <button type="button" class="btn btn-ghost" id="leads-cancel" hidden>Cancel</button>
+        <p class="leads-status" id="leads-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <section class="leads-results" id="leads-results" hidden>
+      <div class="leads-results-bar">
+        <h2 id="leads-count">0 profiles</h2>
+        <label class="field leads-filter">Filter these results
+          <input id="leads-filter" type="search" placeholder="e.g. Karachi, cardio, Dr">
+        </label>
+        <button type="button" class="btn btn-ghost btn-sm" id="leads-export">Export CSV</button>
+      </div>
+      <div class="leads-table-wrap">
+        <table class="leads-table">
+          <thead>
+            <tr><th>Name</th><th>Headline</th><th>Location</th><th>Matches</th><th><span class="sr">Profile</span></th></tr>
+          </thead>
+          <tbody id="leads-body"></tbody>
+        </table>
+      </div>
+      <p class="leads-empty" id="leads-empty" hidden>No profiles match that filter.</p>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/leads.js"></script>
+</body>
+</html>
